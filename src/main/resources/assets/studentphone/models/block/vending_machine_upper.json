@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "studentphone:block/vending_front_upper",
+    "side": "studentphone:block/vending_side",
+    "top": "studentphone:block/vending_top"
+  }
+}

@@ -1,0 +1,26 @@
+package com.studentphone;
+
+import com.mojang.logging.LogUtils;
+import com.studentphone.network.Network;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import org.slf4j.Logger;
+
+@Mod(StudentPhone.MODID)
+public class StudentPhone {
+    public static final String MODID = "studentphone";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public StudentPhone(IEventBus modBus, ModContainer container) {
+        Registration.register(modBus);
+        modBus.addListener(Network::register);
+        container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+}
